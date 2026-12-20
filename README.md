@@ -23,6 +23,8 @@ Por cada placa, el sitio muestra:
 | [chufe](https://github.com/piruetasxyz/chufe) | fuente de alimentación eurorack: entrada de 12 V DC, salidas ±12V y +5V | rev-a, rev-b | [piruetasxyz/chufe](https://github.com/piruetasxyz/chufe) |
 | [chufebu](https://github.com/piruetasxyz/chufebu) | bus de alimentación eurorack: 5 headers de 16 pines en bus, con ±12V, +5V, CV y GATE | rev-a, rev-b | [piruetasxyz/chufebu](https://github.com/piruetasxyz/chufebu) |
 | [cuatrera](https://github.com/piruetasxyz/cuatrera) | placa para aprender a combinar componentes en serie y en paralelo: 10 circuitos de 4 componentes, cada uno medido entre A y B | rev-a | [piruetasxyz/cuatrera](https://github.com/piruetasxyz/cuatrera) |
+| [frambu](https://github.com/piruetasxyz/frambu) | placa de desarrollo con el microcontrolador RP2040, flash de 16 MB, USB-C y pines compatibles con la Raspberry Pi Pico | rev-a | [piruetasxyz/frambu](https://github.com/piruetasxyz/frambu) |
+| [plexo](https://github.com/piruetasxyz/plexo) | multiplexor de 6 potenciómetros para Raspberry Pi Pico, con un 74HC4051: los lee con una sola entrada analógica | rev-a | [piruetasxyz/plexo](https://github.com/piruetasxyz/plexo) |
 | [resistera](https://github.com/piruetasxyz/resistera) | placa para ordenar, guardar y aprender a leer resistencias de agujero pasante, con su leyenda del código de colores | rev-a, rev-b | [piruetasxyz/resistera](https://github.com/piruetasxyz/resistera) |
 | [suma](https://github.com/piruetasxyz/suma) | mezclador eurorack, parte de popusintes: 3 entradas con potenciómetro sumadas en 1 salida, con un TL072 | rev-a, rev-b | [piruetasxyz/suma](https://github.com/piruetasxyz/suma) |
 
@@ -58,7 +60,7 @@ Para usarlo con tus propias placas, sigue las instrucciones de [kicad-visor](htt
 
 ## Licencias
 
-Cada placa conserva la licencia de su repositorio: ver el `LICENSE.md` de cada uno. En atenu, chufe, chufebu y suma, el hardware está bajo CERN-OHL-P-2.0 y la documentación bajo CC-BY-SA-4.0, con componentes de terceros bajo sus propias licencias, detalladas en cada `LICENSE.md`.
+Cada placa conserva la licencia de su repositorio: ver el `LICENSE.md` de cada uno. En atenu, chufe, chufebu, frambu y suma, el hardware está bajo CERN-OHL-P-2.0 y la documentación bajo CC-BY-SA-4.0, con componentes de terceros bajo sus propias licencias, detalladas en cada `LICENSE.md`.
 
 ## Acerca de piruetas
 

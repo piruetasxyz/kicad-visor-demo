@@ -16,3 +16,9 @@
 [submodule "suma"]
 	path = suma
 	url = https://github.com/piruetasxyz/suma.git
+[submodule "plexo"]
+	path = plexo
+	url = https://github.com/piruetasxyz/plexo.git
+[submodule "frambu"]
+	path = frambu
+	url = https://github.com/piruetasxyz/frambu.git
