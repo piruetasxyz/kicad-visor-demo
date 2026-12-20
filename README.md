@@ -44,13 +44,13 @@ No hace falta `--recursive`: los submódulos de las placas (en `terceros/`) son 
 
 ## Cómo funciona
 
-El workflow está en [.github/workflows/kicad-visor.yml](.github/workflows/kicad-visor.yml). Corre dentro de la imagen oficial `kicad/kicad:10.0-full` (KiCad 10 con sus modelos 3D), instala kicad-visor y ejecuta:
+El workflow está en [.github/workflows/kicad-visor.yml](.github/workflows/kicad-visor.yml). Corre dentro de la imagen oficial `kicad/kicad:10.0-full` (KiCad 10 con sus modelos 3D) y usa la [acción de GitHub de kicad-visor](https://github.com/piruetasxyz/kicad-visor#github-action), que instala kicad-visor y las fuentes, recupera los cuadros de los videos del caché y ejecuta:
 
 ```bash
 kicad-visor export . --output _site --only schematic,pcb,render,turntable
 ```
 
-Antes de exportar, el workflow instala las tipografías del serigrafiado, para que los renders y los videos las muestren: Talagante, que es privada y viene del secreto `FUENTE_TALAGANTE` de la organización; IBM Plex Mono, del paquete `fonts-ibm-plex`; y Dosis, de Google Fonts. Si falta alguna, el workflow falla en vez de reemplazarla sin avisar.
+La acción instala las tipografías del serigrafiado, para que los renders y los videos las muestren: Talagante, que es privada y viene del secreto `FUENTE_TALAGANTE` de la organización; y Dosis e IBM Plex Mono SemiBold, de Google Fonts. Si falta alguna, el workflow falla en vez de reemplazarla sin avisar. Las fuentes son parte de la llave del caché, así que si cambian se vuelven a renderizar los videos.
 
 El resultado se publica directamente en GitHub Pages, sin hacer commit de los renders. Los frames de los videos quedan en caché entre ejecuciones: la primera vez se demora varios minutos por placa, y después solamente se vuelven a renderizar las placas que cambian.
 

@@ -35,16 +35,16 @@ jobs:
       options: --user root
     env:
       # What to export. Add ",turntable" for videos: the first run renders
-      # for tens of minutes per board; later runs reuse the cached frames
+      # for several minutes per board; later runs reuse the cached frames
       # until a board changes.
       ONLY: schematic,pcb,render,turntable
     steps:
-      - name: Install kicad-visor
+      # La imagen de KiCad no trae git, y checkout lo necesita para los
+      # submódulos.
+      - name: Instalar git
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ffmpeg librsvg2-bin python3-venv git xvfb xauth fontconfig fonts-ibm-plex curl ca-certificates
-          python3 -m venv /opt/kicad-visor
-          /opt/kicad-visor/bin/pip install git+https://github.com/piruetasxyz/kicad-visor@v0.0.3
+          apt-get install -y --no-install-recommends git
 
       # Cada placa es un submódulo de git, apuntando a su propio repositorio.
       # No hace falta "recursive": los submódulos de las placas (terceros/)
@@ -53,56 +53,37 @@ jobs:
         with:
           submodules: true
 
-      # Las tipografías del serigrafiado, que los renders y los videos
-      # necesitan:
-      #   - Talagante: no puede quedar pública en el repositorio. Viene en
-      #     base64 del secreto de la organización FUENTE_TALAGANTE.
-      #   - IBM Plex Mono (cuatrera, resistera): el paquete fonts-ibm-plex,
-      #     instalado arriba.
-      #   - Dosis (atenu, suma): de Google Fonts (OFL), fijada a un commit y
-      #     verificada con su sha256.
-      - name: Instalar fuentes
+      # Talagante, una de las fuentes del serigrafiado, no puede quedar
+      # pública: viene en base64 del secreto de la organización
+      # FUENTE_TALAGANTE y se escribe fuera del repositorio.
+      - name: Escribir Talagante
         env:
           FUENTE_TALAGANTE: ${{ secrets.FUENTE_TALAGANTE }}
-          DOSIS_URL: https://raw.githubusercontent.com/google/fonts/59f86d8fc9353b362d45c981917024bc45a64145/ofl/dosis/Dosis%5Bwght%5D.ttf
-          DOSIS_SHA256: b2238eef0b3464904fed097ef274c704bc63d21407369b7d7a5be7b0821a0e82
         run: |
           set -eu
           if [ -z "$FUENTE_TALAGANTE" ]; then
             echo "::error::Falta el secreto FUENTE_TALAGANTE."
             exit 1
           fi
-          carpeta=/usr/local/share/fonts/piruetas
-          mkdir -p "$carpeta"
-          printf '%s' "$FUENTE_TALAGANTE" | base64 --decode > "$carpeta/Talagante.otf"
-          curl -fsSL -o "$carpeta/Dosis.ttf" "$DOSIS_URL"
-          echo "$DOSIS_SHA256  $carpeta/Dosis.ttf" | sha256sum -c -
-          fc-cache -f
-          # Sin una de estas fuentes, KiCad la reemplaza sin avisar: mejor
-          # fallar acá.
-          for fuente in "Talagante" "Dosis" "IBM Plex Mono"; do
-            if ! fc-list : family | grep -qi "$fuente"; then
-              echo "::error::La fuente $fuente no quedó instalada."
-              exit 1
-            fi
-          done
-          fc-list : family | grep -i -E 'talagante|dosis|plex mono' | sort -u
+          mkdir -p /tmp/fuentes
+          printf '%s' "$FUENTE_TALAGANTE" | base64 --decode > /tmp/fuentes/Talagante.otf
 
-      - name: Restore rendered frames
-        uses: actions/cache@v6
+      # La acción de kicad-visor instala kicad-visor y las fuentes, recupera
+      # los cuadros de los videos del caché y exporta. Las fuentes son parte
+      # de la llave del caché: si cambian, se vuelve a renderizar todo.
+      # Dosis (atenu, suma) e IBM Plex Mono SemiBold (cuatrera, resistera)
+      # vienen de Google Fonts (OFL), fijadas a un commit y con su sha256.
+      - uses: piruetasxyz/kicad-visor@v0.0.4
         with:
-          path: ~/.cache/kicad-visor
-          # A new key whenever the boards, the settings or this workflow
-          # (what is exported) change, so newly rendered frames get saved.
-          # kicad-visor keys its frames by board and motion, not by font:
-          # the "fuentes-" prefix leaves behind the frames rendered before
-          # the fonts were installed. Change it again to re-render all.
-          key: kicad-visor-fuentes-${{ hashFiles('**/*.kicad_pcb', 'kicad-visor-config.py', '.github/workflows/*.yml') }}
-          restore-keys: kicad-visor-fuentes-
-
-      # An invisible display, in case kicad-cli's 3D renderer wants one.
-      - name: Export
-        run: xvfb-run -a /opt/kicad-visor/bin/kicad-visor export . --output _site --only "$ONLY"
+          args: export . --output _site --only ${{ env.ONLY }}
+          fonts: |
+            /tmp/fuentes/Talagante.otf
+            https://raw.githubusercontent.com/google/fonts/59f86d8fc9353b362d45c981917024bc45a64145/ofl/dosis/Dosis%5Bwght%5D.ttf b2238eef0b3464904fed097ef274c704bc63d21407369b7d7a5be7b0821a0e82
+            https://raw.githubusercontent.com/google/fonts/633f3200539c52ee0aba2dfd7f46921417a81877/ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf d3c38e55c78f5b0f28009fddba4834ec503278936a5986032424c9bd2d23aa46
+          require-fonts: |
+            Talagante
+            Dosis
+            IBM Plex Mono SemiBold
 
       - uses: actions/upload-pages-artifact@v5
         with:
