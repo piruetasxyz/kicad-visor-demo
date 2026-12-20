@@ -73,7 +73,7 @@ jobs:
       # de la llave del caché: si cambian, se vuelve a renderizar todo.
       # Dosis (atenu, suma) e IBM Plex Mono SemiBold (cuatrera, resistera)
       # vienen de Google Fonts (OFL), fijadas a un commit y con su sha256.
-      - uses: piruetasxyz/kicad-visor@v0.0.4
+      - uses: piruetasxyz/kicad-visor@v0.0.5
         with:
           args: export . --output _site --only ${{ env.ONLY }}
           fonts: |
