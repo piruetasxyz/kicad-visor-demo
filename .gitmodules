@@ -1,0 +1,18 @@
+[submodule "atenu"]
+	path = atenu
+	url = https://github.com/piruetasxyz/atenu.git
+[submodule "chufe"]
+	path = chufe
+	url = https://github.com/piruetasxyz/chufe.git
+[submodule "chufebu"]
+	path = chufebu
+	url = https://github.com/piruetasxyz/chufebu.git
+[submodule "cuatrera"]
+	path = cuatrera
+	url = https://github.com/piruetasxyz/cuatrera.git
+[submodule "resistera"]
+	path = resistera
+	url = https://github.com/piruetasxyz/resistera.git
+[submodule "suma"]
+	path = suma
+	url = https://github.com/piruetasxyz/suma.git

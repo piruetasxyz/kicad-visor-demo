@@ -13,16 +13,34 @@ Por cada placa, el sitio muestra:
 - el esquemático, en svg, png, jpg y pdf.
 - la placa en 2D: frente, reverso, cobre y cada capa por separado.
 - renders 3D: arriba, abajo, isométricas y perspectiva.
-- videos turntable que se repiten sin cortes, en formato horizontal, vertical y cuadrado, sobre distintos colores de fondo.
+- videos turntable que se repiten sin cortes, en formato cuadrado (1080x1080), sobre distintos colores de fondo.
 
 ## Placas
 
-| placa | qué es | repositorio |
-|-------|--------|-------------|
-| [chufe](./chufe) | fuente de alimentación eurorack: entrada de 12 V DC, salidas ±12V y +5V | [piruetasxyz/chufe](https://github.com/piruetasxyz/chufe) |
-| [chufebu](./chufebu) | bus de alimentación eurorack: 5 headers de 16 pines, cada uno con su conector Molex KK-396 | [piruetasxyz/chufebu](https://github.com/piruetasxyz/chufebu) |
+| placa | qué es | revisiones | repositorio |
+|-------|--------|------------|-------------|
+| [atenu](https://github.com/piruetasxyz/atenu) | atenuador pasivo doble eurorack, parte de popusintes: 2 canales con entrada, potenciómetro y salida | rev-a, rev-b | [piruetasxyz/atenu](https://github.com/piruetasxyz/atenu) |
+| [chufe](https://github.com/piruetasxyz/chufe) | fuente de alimentación eurorack: entrada de 12 V DC, salidas ±12V y +5V | rev-a, rev-b | [piruetasxyz/chufe](https://github.com/piruetasxyz/chufe) |
+| [chufebu](https://github.com/piruetasxyz/chufebu) | bus de alimentación eurorack: 5 headers de 16 pines en bus, con ±12V, +5V, CV y GATE | rev-a, rev-b | [piruetasxyz/chufebu](https://github.com/piruetasxyz/chufebu) |
+| [cuatrera](https://github.com/piruetasxyz/cuatrera) | placa para aprender a combinar componentes en serie y en paralelo: 10 circuitos de 4 componentes, cada uno medido entre A y B | rev-a | [piruetasxyz/cuatrera](https://github.com/piruetasxyz/cuatrera) |
+| [resistera](https://github.com/piruetasxyz/resistera) | placa para ordenar, guardar y aprender a leer resistencias de agujero pasante, con su leyenda del código de colores | rev-a, rev-b | [piruetasxyz/resistera](https://github.com/piruetasxyz/resistera) |
+| [suma](https://github.com/piruetasxyz/suma) | mezclador eurorack, parte de popusintes: 3 entradas con potenciómetro sumadas en 1 salida, con un TL072 | rev-a, rev-b | [piruetasxyz/suma](https://github.com/piruetasxyz/suma) |
 
-Las placas son copias de sus repositorios, con la misma estructura de carpetas (`hardware/` y, en chufe, `terceros/`), para que las rutas de los modelos 3D y de las bibliotecas funcionen sin cambios. Para actualizar una placa, hay que copiar de nuevo su carpeta `hardware/` desde su repositorio.
+Cada placa es un submódulo de git que apunta a su propio repositorio, fijado a un commit: el sitio solamente cambia cuando se actualiza ese commit. Para clonar este repositorio con las placas:
+
+```bash
+git clone --recurse-submodules https://github.com/piruetasxyz/kicad-visor-demo.git
+```
+
+Para actualizar una placa a la última versión de su repositorio, y después hacer commit del cambio:
+
+```bash
+git submodule update --remote chufebu
+```
+
+Para actualizar todas, `git submodule update --remote`. Para agregar una placa nueva, `git submodule add https://github.com/piruetasxyz/<placa>.git <placa>`.
+
+No hace falta `--recursive`: los submódulos de las placas (en `terceros/`) son modelos SPICE y paneles, que la exportación no usa.
 
 ## Cómo funciona
 
@@ -32,13 +50,15 @@ El workflow está en [.github/workflows/kicad-visor.yml](.github/workflows/kicad
 kicad-visor export . --output _site --only schematic,pcb,render,turntable
 ```
 
-El resultado se publica directamente en GitHub Pages, sin hacer commit de los renders. Los frames de los videos quedan en caché entre ejecuciones: la primera vez se demora decenas de minutos por placa, y después solamente se vuelven a renderizar las placas que cambian.
+Antes de exportar, el workflow instala las tipografías del serigrafiado, para que los renders y los videos las muestren: Talagante, que es privada y viene del secreto `FUENTE_TALAGANTE` de la organización; IBM Plex Mono, del paquete `fonts-ibm-plex`; y Dosis, de Google Fonts. Si falta alguna, el workflow falla en vez de reemplazarla sin avisar.
+
+El resultado se publica directamente en GitHub Pages, sin hacer commit de los renders. Los frames de los videos quedan en caché entre ejecuciones: la primera vez se demora varios minutos por placa, y después solamente se vuelven a renderizar las placas que cambian.
 
 Para usarlo con tus propias placas, sigue las instrucciones de [kicad-visor](https://github.com/piruetasxyz/kicad-visor#publishing-to-github-pages).
 
 ## Licencias
 
-Cada placa conserva su propia licencia, en su carpeta: hardware bajo CERN-OHL-P-2.0 y documentación bajo CC-BY-SA-4.0. Ver [chufe/LICENSE.md](./chufe/LICENSE.md) y [chufebu/LICENSE.md](./chufebu/LICENSE.md). Los componentes de terceros de chufe, en `chufe/terceros/`, no son obra de piruetas: ver [chufe/LICENSES/LicenseRef-easyeda.txt](./chufe/LICENSES/LicenseRef-easyeda.txt).
+Cada placa conserva la licencia de su repositorio: ver el `LICENSE.md` de cada uno. En atenu, chufe, chufebu y suma, el hardware está bajo CERN-OHL-P-2.0 y la documentación bajo CC-BY-SA-4.0, con componentes de terceros bajo sus propias licencias, detalladas en cada `LICENSE.md`.
 
 ## Acerca de piruetas
 
