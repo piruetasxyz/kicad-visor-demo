@@ -19,6 +19,7 @@ Por cada placa, el sitio muestra:
 
 | placa | qué es | revisiones | repositorio |
 |-------|--------|------------|-------------|
+| [ataconso](https://github.com/piruetasxyz/ataconso) | generador de tonos escalonados ("Atari Punk Console"), parte de popusintes: un 555 astable dispara uno monoestable; rev-c en formato eurorack con NA556 y TL072 | rev-b, rev-c | [piruetasxyz/ataconso](https://github.com/piruetasxyz/ataconso) |
 | [atenu](https://github.com/piruetasxyz/atenu) | atenuador pasivo doble eurorack, parte de popusintes: 2 canales con entrada, potenciómetro y salida | rev-a, rev-b | [piruetasxyz/atenu](https://github.com/piruetasxyz/atenu) |
 | [chufe](https://github.com/piruetasxyz/chufe) | fuente de alimentación eurorack: entrada de 12 V DC, salidas ±12V y +5V | rev-a, rev-b | [piruetasxyz/chufe](https://github.com/piruetasxyz/chufe) |
 | [chufebu](https://github.com/piruetasxyz/chufebu) | bus de alimentación eurorack: 5 headers de 16 pines en bus, con ±12V, +5V, CV y GATE | rev-a, rev-b | [piruetasxyz/chufebu](https://github.com/piruetasxyz/chufebu) |
@@ -60,7 +61,7 @@ Para usarlo con tus propias placas, sigue las instrucciones de [kicad-visor](htt
 
 ## Licencias
 
-Cada placa conserva la licencia de su repositorio: ver el `LICENSE.md` de cada uno. En atenu, chufe, chufebu, frambu y suma, el hardware está bajo CERN-OHL-P-2.0 y la documentación bajo CC-BY-SA-4.0, con componentes de terceros bajo sus propias licencias, detalladas en cada `LICENSE.md`.
+Cada placa conserva la licencia de su repositorio: ver el `LICENSE.md` de cada uno. En ataconso, atenu, chufe, chufebu, frambu y suma, el hardware está bajo CERN-OHL-P-2.0 y la documentación bajo CC-BY-SA-4.0, con componentes de terceros bajo sus propias licencias, detalladas en cada `LICENSE.md`.
 
 ## Acerca de piruetas
 

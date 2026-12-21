@@ -22,3 +22,6 @@
 [submodule "frambu"]
 	path = frambu
 	url = https://github.com/piruetasxyz/frambu.git
+[submodule "ataconso"]
+	path = ataconso
+	url = https://github.com/piruetasxyz/ataconso.git
